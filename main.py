@@ -97,21 +97,26 @@ def compare_players(state: State) -> Page:
     ])
 @route
 def players_page(state: State) -> Page:
-    content = []
-    
+    content = [
+        ["Quarterback", "Yards", "TDs", "INTs", "Games"]
+    ]
+
     for player in state.players:
-        content.append(Header(player.name, 3))
-        content.append("Passing Yards: " + str(player.passing_yards))
-        content.append("Passing Touchdowns: " + str(player.passing_touchdowns))
-        content.append("Interceptions: " + str(player.interceptions))
-        content.append("Games Played: " + str(player.games))
-            
+        content.append([
+            player.name,
+            str(player.passing_yards),
+            str(player.passing_touchdowns),
+            str(player.interceptions),
+            str(player.games)
+        ])
+
     return Page(state, [
         Header("All Quarterbacks"),
-        Div(*content),
+        "2025 NFL Regular Season Statistics",
+        Table(content),
         Button("Add Player", "add_player_page"),
         Button("Home", "index")
-        ])
+    ])
 
 @route
 def results_page(state: State, player1: str,
