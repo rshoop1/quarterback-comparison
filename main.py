@@ -169,25 +169,42 @@ def results_page(state: State, player1: str,
 @route
 def add_player_page(state: State) -> Page:
     return Page(state, [
-        Header("Add a Quarterback"),
+        Header("Add a New Quarterback"),
+
+        "Want to compare a quarterback who isn't listed?",
+        "Use the form below to add them to the database.",
+
+        Header("Player Information", 2),
 
         "Quarterback Name:",
+        "Enter the player's first and last name.",
         TextBox("name"),
 
+        Header("Passing Statistics", 2),
+
         "Passing Yards:",
+        "Enter the total number of passing yards for the season.",
         TextBox("passing_yards"),
 
-        "   Passing Touchdowns:",
+        "Passing Touchdowns:",
+        "Enter the number of touchdown passes thrown.",
         TextBox("passing_touchdowns"),
 
-        "   Interceptions:",
+        "Interceptions:",
+        "Enter the number of interceptions thrown.",
         TextBox("interceptions"),
 
-        "   Games Played:",
+        "Games Played:",
+        "Enter the total number of games the quarterback played.",
         TextBox("games"),
 
+        Header("Save Your Quarterback", 2),
+
+        "Make sure all statistics are entered as whole numbers.",
+        "Click Save Player to add this quarterback to your player list.",
+
         Button("Save Player", "save_player"),
-        Button("Back", "players_page")
+        Button("Back to All Players", "players_page")
     ])
 
 @route
